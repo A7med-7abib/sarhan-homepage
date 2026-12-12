@@ -166,8 +166,14 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+  }
   body {
     @apply bg-background text-foreground;
+    max-width: 100%;
+    overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   /* Pure black text across all light mode typography */
@@ -874,7 +880,14 @@
   transform: translate3d(-32px, 14px, 0);
 }
 
-.fw-reveal.is-visible {
+.fw-reveal.is-visible,
+.fw-reveal.fw-reveal-scale.is-visible,
+.fw-reveal.fw-reveal-start.is-visible,
+.fw-reveal.fw-reveal-end.is-visible,
+[dir="rtl"] .fw-reveal.fw-reveal-scale.is-visible,
+[dir="rtl"] .fw-reveal.fw-reveal-start.is-visible,
+[dir="rtl"] .fw-reveal.fw-reveal-end.is-visible,
+[dir="rtl"] .fw-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
@@ -967,10 +980,24 @@
   }
   .flax-wood-persona .fw-cta-group > button {
     width: 100%;
-    white-space: nowrap;
+    white-space: normal;
   }
   .flax-wood-persona .fw-mobile-cover {
     height: 200px;
+  }
+  .home-services-grid {
+    gap: 0.5rem;
+  }
+  .home-option-card {
+    padding: 0.7rem;
+    gap: 0.4rem;
+  }
+  .home-option-title {
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+  .about-ship-wrap {
+    min-height: 360px;
   }
 }
 
@@ -980,10 +1007,21 @@
     padding-inline: 0.95rem;
   }
   .flax-wood-persona .fw-cta-group > button {
-    white-space: nowrap;
+    white-space: normal;
   }
   .flax-wood-persona .fw-mobile-cover {
     height: 235px;
+  }
+  .home-option-card {
+    padding: 0.875rem;
+    gap: 0.5rem;
+  }
+  .home-option-title {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .about-ship-wrap {
+    min-height: 380px;
   }
 }
 
@@ -1107,5 +1145,71 @@
 @media (min-width: 1024px) {
   .about-ship-wrap {
     min-height: 390px;
+  }
+}
+
+/* ============================================================================
+   ARABIC (RTL) & MOBILE RESPONSIVE MEDIA QUERIES
+   - Prevent horizontal overflow on all mobile viewports
+   - Preserve connected Arabic cursive glyphs (clear wide letter-spacing)
+   - Balance typography, card padding, and containers across breakpoints
+   ============================================================================ */
+[dir="rtl"] [class*="tracking-"]:not(.font-mono):not(.fw-nav-brand):not(.brand-wordmark):not([dir="ltr"]) {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] a,
+[dir="rtl"] button {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 767.98px) {
+  /* Stacked mobile elements animate vertically so they never push past narrow viewports */
+  .fw-reveal.fw-reveal-start:not(.is-visible),
+  [dir="rtl"] .fw-reveal.fw-reveal-start:not(.is-visible),
+  .fw-reveal.fw-reveal-end:not(.is-visible),
+  [dir="rtl"] .fw-reveal.fw-reveal-end:not(.is-visible) {
+    transform: translate3d(0, 24px, 0) scale(0.99);
+  }
+  .gold-glow::before {
+    inset: -6%;
+  }
+  [dir="rtl"] .home-hero-desc {
+    width: 100%;
+    max-width: 100%;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    padding-inline: 0.25rem;
+  }
+  [dir="rtl"] .about-ship-text-col {
+    padding: 1.5rem 1.25rem;
+  }
+  [dir="rtl"] .flax-wood-persona .fw-display-title {
+    line-height: 1.3;
+  }
+  [dir="rtl"] .flax-wood-persona .fw-cta-group {
+    width: 100%;
+  }
+  [dir="rtl"] .flax-wood-persona .fw-cta-group > button {
+    white-space: normal;
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+@media (max-width: 389.98px) {
+  [dir="rtl"] .home-hero-desc {
+    font-size: 0.875rem;
+    line-height: 1.85;
+  }
+  [dir="rtl"] .flax-wood-persona .fw-display-title {
+    font-size: 1.35rem;
+    line-height: 1.32;
   }
 }

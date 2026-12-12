@@ -72,7 +72,7 @@ function ScrollReveal({
           : undefined
       }
       className={cn(
-        "fw-reveal",
+        "fw-reveal min-w-0 max-w-full",
         variant === "scale" && "fw-reveal-scale",
         variant === "start" && "fw-reveal-start",
         variant === "end" && "fw-reveal-end",
@@ -105,13 +105,13 @@ function OptionCard({
   arrowDirection?: "right" | "down";
 }) {
   return (
-    <div className="relative flex w-full h-full">
+    <div className="relative flex w-full h-full min-w-0">
       <button
         type="button"
         onClick={onClick}
         aria-label={ariaLabel}
         className={cn(
-          "group relative flex w-full h-full cursor-pointer items-center justify-between overflow-hidden text-start",
+          "home-option-card group relative flex w-full h-full min-w-0 cursor-pointer items-center justify-between overflow-hidden text-start",
           // Responsive padding: comfortable cards with generous internal spacing.
           // The grid is always 2 columns side-by-side as in original design.
           "rounded-2xl p-3 sm:p-6 md:p-8",
@@ -153,7 +153,7 @@ function OptionCard({
                 {badge}
               </span>
             )}
-            <span className="text-xs sm:text-base md:text-xl font-bold leading-snug tracking-tight truncate sm:whitespace-normal text-black dark:text-white">
+            <span className="home-option-title text-xs sm:text-base md:text-xl font-bold leading-snug tracking-tight truncate sm:whitespace-normal text-black dark:text-white">
               {label}
             </span>
             {description && (
@@ -239,10 +239,10 @@ export default function Home() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex flex-col items-center group cursor-pointer"
           >
-            <span className="font-serif text-sm sm:text-base md:text-lg font-bold tracking-[0.2em] sm:tracking-[0.25em] text-black dark:text-white group-hover:text-primary transition-colors uppercase leading-none">
+            <span className="brand-wordmark font-serif text-sm sm:text-base md:text-lg font-bold tracking-[0.2em] sm:tracking-[0.25em] text-black dark:text-white group-hover:text-primary transition-colors uppercase leading-none">
               SARHAN
             </span>
-            <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.28em] text-muted-foreground dark:text-white/70 group-hover:text-primary transition-colors mt-0.5">
+            <span className="brand-wordmark text-[8px] sm:text-[9px] uppercase tracking-[0.28em] text-muted-foreground dark:text-white/70 group-hover:text-primary transition-colors mt-0.5">
               IMPORT & EXPORT
             </span>
           </button>
@@ -262,7 +262,7 @@ export default function Home() {
       </header>
 
       {/* ---------- Main Content ---------- */}
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-4 sm:px-6 md:px-8">
+      <main className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col items-center overflow-x-clip px-4 sm:px-6 md:px-8">
         {/* ===================================================================
             SECTION 1: HERO SECTION
             Desktop: Logo on the left, Description on the right
@@ -271,16 +271,16 @@ export default function Home() {
         <section
           id="hero-section"
           aria-label="Hero"
-          className="flex w-full flex-col items-center justify-between gap-8 py-10 sm:py-14 md:flex-row md:gap-12 md:py-20 lg:gap-16 lg:py-24"
+          className="flex w-full min-w-0 max-w-full flex-col items-center justify-between gap-8 py-10 sm:py-14 md:flex-row md:gap-12 md:py-20 lg:gap-16 lg:py-24"
         >
           {/* Hero Left (Desktop) / Top (Mobile): Brand Logo */}
           <ScrollReveal
             immediate
             variant="start"
-            className="order-1 flex w-full items-center justify-center md:order-1 md:w-5/12 lg:w-1/2 md:justify-start"
+            className="order-1 flex w-full min-w-0 items-center justify-center md:order-1 md:w-5/12 lg:w-1/2 md:justify-start"
           >
-            <div className="gold-glow relative flex items-center justify-center p-2 sm:p-4">
-              <Logo className="h-52.5 w-auto max-w-full drop-shadow-md sm:h-67.5 md:h-82.5 lg:h-97.5" />
+            <div className="gold-glow relative flex max-w-full items-center justify-center p-2 sm:p-4">
+              <Logo className="h-52.5 w-auto max-w-[min(100%,215px)] drop-shadow-md sm:h-67.5 sm:max-w-full md:h-82.5 lg:h-97.5" />
             </div>
           </ScrollReveal>
 
@@ -289,10 +289,10 @@ export default function Home() {
             immediate
             variant="end"
             delayMs={180}
-            className="order-2 flex w-full flex-col items-center text-center md:order-2 md:w-7/12 lg:w-1/2 md:items-start md:text-start"
+            className="order-2 flex w-full min-w-0 flex-col items-center text-center md:order-2 md:w-7/12 lg:w-1/2 md:items-start md:text-start"
           >
             {/* Main Headline */}
-            <h1 className="font-serif text-3xl font-bold tracking-tight text-black dark:text-white sm:text-4xl md:text-5xl lg:text-5xl">
+            <h1 className="w-full font-serif text-3xl font-bold tracking-tight text-black dark:text-white sm:text-4xl md:text-5xl lg:text-5xl">
               <span>{t.hero.title}</span>
               <span className="block mt-1 sm:mt-1.5 text-xl font-medium tracking-normal text-black dark:text-white sm:text-2xl md:text-3xl">
                 {t.hero.subtitle}
@@ -302,8 +302,8 @@ export default function Home() {
             {/* Description Paragraph */}
             <p
               className={cn(
-                "mt-4 text-sm leading-relaxed text-black dark:text-white sm:text-base md:text-lg sm:leading-relaxed max-w-xl",
-                dir === "rtl" && "leading-loose",
+                "home-hero-desc mt-4 w-full max-w-xl text-sm leading-relaxed text-black dark:text-white sm:text-base md:text-lg sm:leading-relaxed wrap-break-word",
+                dir === "rtl" && "leading-[1.9] sm:leading-loose",
               )}
             >
               {t.hero.description}
@@ -442,9 +442,9 @@ export default function Home() {
           </ScrollReveal>
 
           {/* Cards Grid: 2 columns side by side, strictly equal size & height */}
-          <div className="grid w-full grid-cols-2 items-stretch gap-3 sm:gap-5 md:gap-6">
+          <div className="home-services-grid grid w-full min-w-0 grid-cols-2 items-stretch gap-3 sm:gap-5 md:gap-6">
             {/* Card 1: Ship For You (Opens interactive inquiry modal) */}
-            <ScrollReveal variant="scale" delayMs={120} className="h-full">
+            <ScrollReveal variant="scale" delayMs={120} className="h-full min-w-0">
               <OptionCard
                 onClick={() => setShipInquiryOpen(true)}
                 label={t.options.shipForYou}
@@ -460,7 +460,7 @@ export default function Home() {
             </ScrollReveal>
 
             {/* Card 2: Our Products (Click shows FLAX & LINEN PRODUCTS card below both) */}
-            <ScrollReveal variant="scale" delayMs={280} className="h-full">
+            <ScrollReveal variant="scale" delayMs={280} className="h-full min-w-0">
               <OptionCard
                 onClick={() => setShowProductCard((prev) => !prev)}
                 label={t.options.customProduct}
@@ -504,11 +504,11 @@ export default function Home() {
               </button>
 
               {/* Product Header & Content */}
-              <div className="flex items-start gap-3.5 sm:gap-4 pe-8">
+              <div className="flex min-w-0 items-start gap-3.5 sm:gap-4 pe-8">
                 <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary border border-(--gold-arrow-border) shadow-sm">
                   <Feather className="gi h-6 w-6 sm:h-7 sm:w-7" />
                 </div>
-                <div className="flex flex-col text-start">
+                <div className="flex min-w-0 flex-col text-start">
                   <h4
                     className="font-serif text-xl sm:text-2xl md:text-3xl font-black tracking-tight"
                     style={{
@@ -569,7 +569,7 @@ export default function Home() {
             </div>
 
             {/* Modern Contact Buttons: Horizontal Icon Select Bar + Location */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
               {/* Modern Connect Us Select Bar (Horizontal Icons Only) */}
               <ConnectUs />
 

@@ -16,7 +16,7 @@ export function Logo({ className }: { className?: string }) {
       alt={t.logo.alt}
       width={390}
       height={390}
-      priority
+      preload
       quality={90}
       className={cn(
         'select-none object-contain drop-shadow-sm transition-all duration-300 hover:scale-[1.02]',

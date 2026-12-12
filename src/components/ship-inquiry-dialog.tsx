@@ -215,7 +215,7 @@ export function ShipInquiryDialog({ open, onClose }: ShipInquiryDialogProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 md:p-6"
+      className="fixed inset-0 z-100 flex items-center justify-center p-3 sm:p-4 md:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ship-inquiry-title"
@@ -350,7 +350,7 @@ export function ShipInquiryDialog({ open, onClose }: ShipInquiryDialogProps) {
                   ))}
                 </optgroup>
               </select>
-              <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center px-3 text-muted-foreground">
+              <div className="pointer-events-none absolute inset-y-0 inset-e-0 flex items-center px-3 text-muted-foreground">
                 <ChevronDown className="h-4 w-4" />
               </div>
             </div>
@@ -364,6 +364,7 @@ export function ShipInquiryDialog({ open, onClose }: ShipInquiryDialogProps) {
                       src={selectedProduct.photo}
                       alt={selectedProduct.name}
                       fill
+                      sizes="40px"
                       className="object-cover"
                     />
                   </div>

@@ -95,7 +95,7 @@ function ScrollReveal({
           : undefined
       }
       className={cn(
-        "fw-reveal",
+        "fw-reveal min-w-0 max-w-full",
         scale && "fw-reveal-scale",
         visible && "is-visible",
         className,
@@ -118,7 +118,7 @@ function SectionHeading({
   return (
     <ScrollReveal className="flex flex-col items-center text-center mb-6 sm:mb-8">
       <div className="mb-2.5 inline-flex items-center gap-2 rounded-full fw-linen-pill px-3.5 py-1 shadow-xs">
-        <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[var(--fw-flax-gold)]">
+        <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-(--fw-flax-gold)">
           {badge}
         </span>
       </div>
@@ -451,7 +451,7 @@ export default function ProductFlaxAndLinenPage() {
           locale === "ar"
             ? "خيوط وحبال الكتان"
             : locale === "fr"
-              ? "Fils & ficelles de lin"
+              ? "Fils & filles de lin"
               : locale === "zh"
                 ? "亚麻纱线与捻绳"
                 : "Flax Yarn & Twines",
@@ -712,7 +712,7 @@ export default function ProductFlaxAndLinenPage() {
   return (
     <div
       dir={dir}
-      className="flax-wood-persona fw-linen-pattern min-h-screen flex flex-col overflow-x-clip bg-[var(--fw-canvas)] text-[var(--fw-text-main)] transition-colors duration-500 antialiased selection:bg-[var(--fw-flax-gold)] selection:text-[#1a120c] relative"
+      className="flax-wood-persona fw-linen-pattern min-h-screen flex flex-col overflow-x-clip bg-[var(--fw-canvas)] text-(--fw-text-main) transition-colors duration-500 antialiased selection:bg-[var(--fw-flax-gold)] selection:text-[#1a120c] relative"
     >
       {/* Soft Ambient Golden Sunbeam Glow */}
       <div
@@ -748,7 +748,7 @@ export default function ProductFlaxAndLinenPage() {
             <span className="fw-nav-brand font-serif text-sm sm:text-base md:text-lg font-bold tracking-[0.2em] sm:tracking-[0.25em] text-[var(--fw-text-main)] group-hover:text-[var(--fw-flax-gold)] transition-colors uppercase leading-none">
               SARHAN
             </span>
-            <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.28em] text-[var(--fw-text-soft)] group-hover:text-[var(--fw-flax-gold)] transition-colors mt-0.5">
+            <span className="brand-wordmark text-[8px] sm:text-[9px] uppercase tracking-[0.28em] text-[var(--fw-text-soft)] group-hover:text-[var(--fw-flax-gold)] transition-colors mt-0.5">
               IMPORT & EXPORT
             </span>
           </Link>
@@ -776,7 +776,7 @@ export default function ProductFlaxAndLinenPage() {
       {/* BOOTSTRAP CONTAINER WRAPPING ENTIRE PAGE CONTENT             */}
       {/* ============================================================ */}
 
-      <div className="bs-container flex-1 flex flex-col gap-8 sm:gap-10 lg:gap-12 py-6 sm:py-8 lg:py-10 relative z-10">
+      <div className="bs-container flex-1 min-w-0 max-w-full overflow-x-clip flex flex-col gap-8 sm:gap-10 lg:gap-12 py-6 sm:py-8 lg:py-10 relative z-10">
         {/* ============================================================ */}
         {/* 2. SPLIT EDITORIAL HERO (Contained CSS Background Visual)    */}
 
@@ -795,7 +795,7 @@ export default function ProductFlaxAndLinenPage() {
               <div className="pointer-events-none absolute inset-0 fw-split-fade" />
             </div>
 
-            <div className="fw-split-body relative z-20 px-5 pt-5 pb-3 sm:px-8 sm:pt-8 sm:pb-4 lg:p-12 lg:w-[56%] flex flex-col items-start text-start">
+            <div className="fw-split-body relative z-20 min-w-0 max-w-full px-5 pt-5 pb-3 sm:px-8 sm:pt-8 sm:pb-4 lg:p-12 lg:w-[56%] flex flex-col items-start text-start">
               {/* Eyebrow with leading horizontal rule */}
               <div className="mb-3 inline-flex items-center gap-2.5">
                 <span
@@ -1256,7 +1256,7 @@ export default function ProductFlaxAndLinenPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenShipModal(activeProduct)}
-                            className="fw-wood-btn group relative flex-1 min-w-[170px] inline-flex items-center justify-between gap-2 rounded-xl py-3 px-5 font-bold text-xs sm:text-sm text-[#FFFDF9] cursor-pointer"
+                            className="fw-wood-btn group relative flex-1 min-w-[140px] sm:min-w-[170px] inline-flex items-center justify-between gap-2 rounded-xl py-3 px-4 sm:px-5 font-bold text-xs sm:text-sm text-[#FFFDF9] cursor-pointer"
                           >
                             <span className="flex items-center gap-2 text-[#FFFDF9]">
                               <Package className="h-4 w-4 shrink-0" />
@@ -2090,7 +2090,7 @@ export default function ProductFlaxAndLinenPage() {
                       "flex items-center justify-center gap-2 rounded-xl p-3 text-xs sm:text-sm font-bold border transition-all duration-200 cursor-pointer",
                       sendVia === "whatsapp"
                         ? "fw-wood-btn text-white border-transparent shadow-md"
-                        : "bg-[var(--fw-surface-subtle)] text-[var(--fw-text-main)] border-[var(--fw-wood-border)] hover:border-[var(--fw-flax-gold)]",
+                        : "bg-[var(--fw-surface-subtle)] text-(--fw-text-main) border-(--fw-wood-border) hover:border-[var(--fw-flax-gold)]",
                     )}
                   >
                     <WhatsAppIcon className="h-4 w-4" />
@@ -2109,7 +2109,7 @@ export default function ProductFlaxAndLinenPage() {
                       "flex items-center justify-center gap-2 rounded-xl p-3 text-xs sm:text-sm font-bold border transition-all duration-200 cursor-pointer",
                       sendVia === "email"
                         ? "fw-wood-btn text-white border-transparent shadow-md"
-                        : "bg-[var(--fw-surface-subtle)] text-[var(--fw-text-main)] border-[var(--fw-wood-border)] hover:border-[var(--fw-flax-gold)]",
+                        : "bg-(--fw-surface-subtle) text-[var(--fw-text-main)] border-[var(--fw-wood-border)] hover:border-[var(--fw-flax-gold)]",
                     )}
                   >
                     <Mail className="h-4 w-4" />
@@ -2131,7 +2131,7 @@ export default function ProductFlaxAndLinenPage() {
               )}
 
               {submittedSuccess && (
-                <div className="flex items-center gap-2 rounded-xl bg-[var(--fw-flax-gold)]/15 border border-[var(--fw-flax-gold)]/40 p-3 text-xs font-semibold text-[var(--fw-flax-gold)] animate-in fade-in">
+                <div className="flex items-center gap-2 rounded-xl bg-[var(--fw-flax-gold)]/15 border border-[var(--fw-flax-gold)]/40 p-3 text-xs font-semibold text-(--fw-flax-gold) animate-in fade-in">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>{ui.requestSuccess}</span>
                 </div>
@@ -2181,7 +2181,7 @@ export default function ProductFlaxAndLinenPage() {
             </div>
 
             {/* Modern Contact Buttons: Horizontal Icon Select Bar + Location */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
               {/* Modern Connect Us Select Bar (Horizontal Icons Only) */}
               <ConnectUs />
 
