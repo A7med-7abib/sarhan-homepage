@@ -1,7 +1,7 @@
-'use client'
+"use client";
 
-import * as React from 'react'
-import Link from 'next/link'
+import * as React from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   Plane,
@@ -10,17 +10,80 @@ import {
   ShieldCheck,
   Feather,
   X,
-} from 'lucide-react'
-import { ThemeToggle } from '@/components/theme-toggle'
-import { LanguageSelector } from '@/components/language-selector'
-import { Logo } from '@/components/logo'
-import { ConnectUs } from '@/components/connect-us'
-import { ShipInquiryDialog } from '@/components/ship-inquiry-dialog'
-import { useI18n } from '@/lib/i18n-context'
-import { cn } from '@/lib/utils'
+} from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageSelector } from "@/components/language-selector";
+import { Logo } from "@/components/logo";
+import { ConnectUs } from "@/components/connect-us";
+import { ShipInquiryDialog } from "@/components/ship-inquiry-dialog";
+import { useI18n } from "@/lib/i18n-context";
+import { cn } from "@/lib/utils";
 
 // Official Google Maps location
-const COMPANY_LOCATION = 'https://maps.app.goo.gl/v8xWBsuFXnrVjVfj9'
+const COMPANY_LOCATION = "https://maps.app.goo.gl/v8xWBsuFXnrVjVfj9";
+
+function ScrollReveal({
+  children,
+  className,
+  delayMs = 0,
+  variant = "up",
+  immediate = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delayMs?: number;
+  variant?: "up" | "scale" | "start" | "end";
+  immediate?: boolean;
+}) {
+  const ref = React.useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = React.useState(false);
+
+  React.useEffect(() => {
+    if (immediate) {
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [immediate]);
+
+  return (
+    <div
+      ref={ref}
+      style={
+        delayMs > 0
+          ? ({ "--fw-delay": `${delayMs}ms` } as React.CSSProperties)
+          : undefined
+      }
+      className={cn(
+        "fw-reveal",
+        variant === "scale" && "fw-reveal-scale",
+        variant === "start" && "fw-reveal-start",
+        variant === "end" && "fw-reveal-end",
+        visible && "is-visible",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
 
 function OptionCard({
   onClick,
@@ -30,45 +93,45 @@ function OptionCard({
   icon,
   badge,
   active,
-  arrowDirection = 'right',
+  arrowDirection = "right",
 }: {
-  onClick?: () => void
-  label: string
-  description?: string
-  ariaLabel: string
-  icon: React.ReactNode
-  badge?: string
-  active?: boolean
-  arrowDirection?: 'right' | 'down'
+  onClick?: () => void;
+  label: string;
+  description?: string;
+  ariaLabel: string;
+  icon: React.ReactNode;
+  badge?: string;
+  active?: boolean;
+  arrowDirection?: "right" | "down";
 }) {
   return (
-    <div className="relative flex w-full h-full card-slide-in">
+    <div className="relative flex w-full h-full">
       <button
         type="button"
         onClick={onClick}
         aria-label={ariaLabel}
         className={cn(
-          'group relative flex w-full h-full cursor-pointer items-center justify-between overflow-hidden text-start',
+          "group relative flex w-full h-full cursor-pointer items-center justify-between overflow-hidden text-start",
           // Responsive padding: comfortable cards with generous internal spacing.
           // The grid is always 2 columns side-by-side as in original design.
-          'rounded-2xl p-3 sm:p-6 md:p-8',
-          'gap-2 text-foreground shadow-sm sm:gap-4 md:gap-6',
+          "rounded-2xl p-3 sm:p-6 md:p-8",
+          "gap-2 text-foreground shadow-sm sm:gap-4 md:gap-6",
           // Metallic gold gradient border; interior tints to accent on hover
-          'gf gf-accent card-hover-lift',
-          'transition-all duration-300 ease-out',
-          'hover:-translate-y-1 hover:shadow-lg',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-          active && 'ring-2 ring-primary border-primary shadow-md is-active',
+          "gf gf-accent card-hover-lift",
+          "transition-all duration-300 ease-out",
+          "hover:-translate-y-1 hover:shadow-lg",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          active && "ring-2 ring-primary border-primary shadow-md is-active",
         )}
       >
         {/* Subtle gold accent bar that grows on hover / active */}
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-x-0 bottom-0 h-0.5 scale-x-0 gold-line',
-            'origin-center transition-transform duration-300 ease-out',
-            'group-hover:scale-x-100',
-            active && 'scale-x-100',
+            "pointer-events-none absolute inset-x-0 bottom-0 h-0.5 scale-x-0 gold-line",
+            "origin-center transition-transform duration-300 ease-out",
+            "group-hover:scale-x-100",
+            active && "scale-x-100",
           )}
         />
 
@@ -77,13 +140,11 @@ function OptionCard({
           <div
             aria-hidden="true"
             className={cn(
-              'arrow-chip flex h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl transition-all duration-300',
-              active && 'is-active',
+              "arrow-chip flex h-9 w-9 sm:h-12 sm:w-12 md:h-14 md:w-14 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl transition-all duration-300",
+              active && "is-active",
             )}
           >
-            <span className="flex items-center justify-center">
-              {icon}
-            </span>
+            <span className="flex items-center justify-center">{icon}</span>
           </div>
 
           <div className="flex flex-col text-start justify-center min-w-0">
@@ -106,30 +167,63 @@ function OptionCard({
         <span
           aria-hidden="true"
           className={cn(
-            'arrow-chip flex h-7 w-7 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-300',
-            arrowDirection === 'down' ? 'rotate-90' : 'rtl:-scale-x-100',
-            active && 'is-active',
+            "arrow-chip flex h-7 w-7 sm:h-10 sm:w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-300",
+            arrowDirection === "down" ? "rotate-90" : "rtl:-scale-x-100",
+            active && "is-active",
           )}
         >
           <ArrowRight className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
         </span>
       </button>
     </div>
-  )
+  );
 }
 
 export default function Home() {
-  const { t, dir } = useI18n()
-  const [shipInquiryOpen, setShipInquiryOpen] = React.useState(false)
-  const [showProductCard, setShowProductCard] = React.useState(false)
+  const { t, dir } = useI18n();
+  const [shipInquiryOpen, setShipInquiryOpen] = React.useState(false);
+  const [showProductCard, setShowProductCard] = React.useState(false);
+  const scrollProgressRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    let ticking = false;
+    const updateProgress = () => {
+      ticking = false;
+      const bar = scrollProgressRef.current;
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - doc.clientHeight;
+      const ratio =
+        maxScroll > 0
+          ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
+          : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    };
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-  }
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground transition-colors duration-300">
+    <div
+      dir={dir}
+      className="flex min-h-screen flex-col overflow-x-clip bg-background text-foreground transition-colors duration-300"
+    >
       {/* ---------- Top Navigation ---------- */}
       <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
         <nav
@@ -142,7 +236,7 @@ export default function Home() {
           {/* Center Brand Identity without Logo (Matches Product Page) */}
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex flex-col items-center group cursor-pointer"
           >
             <span className="font-serif text-sm sm:text-base md:text-lg font-bold tracking-[0.2em] sm:tracking-[0.25em] text-black dark:text-white group-hover:text-primary transition-colors uppercase leading-none">
@@ -156,11 +250,19 @@ export default function Home() {
           {/* Top Right: Language selector */}
           <LanguageSelector />
         </nav>
+
+        {/* Smooth 60fps Metallic-Gold Scroll Progress Bar */}
+        <div aria-hidden="true" className="home-scroll-progress-track">
+          <div
+            ref={scrollProgressRef}
+            style={{ transform: "scaleX(0)" }}
+            className="home-scroll-progress"
+          />
+        </div>
       </header>
 
       {/* ---------- Main Content ---------- */}
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-4 sm:px-6 md:px-8">
-        
         {/* ===================================================================
             SECTION 1: HERO SECTION
             Desktop: Logo on the left, Description on the right
@@ -172,14 +274,23 @@ export default function Home() {
           className="flex w-full flex-col items-center justify-between gap-8 py-10 sm:py-14 md:flex-row md:gap-12 md:py-20 lg:gap-16 lg:py-24"
         >
           {/* Hero Left (Desktop) / Top (Mobile): Brand Logo */}
-          <div className="order-1 flex w-full items-center justify-center md:order-1 md:w-5/12 lg:w-1/2 md:justify-start">
+          <ScrollReveal
+            immediate
+            variant="start"
+            className="order-1 flex w-full items-center justify-center md:order-1 md:w-5/12 lg:w-1/2 md:justify-start"
+          >
             <div className="gold-glow relative flex items-center justify-center p-2 sm:p-4">
-              <Logo className="h-[210px] w-auto max-w-full drop-shadow-md sm:h-[270px] md:h-[330px] lg:h-[390px]" />
+              <Logo className="h-52.5 w-auto max-w-full drop-shadow-md sm:h-67.5 md:h-82.5 lg:h-97.5" />
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Hero Right (Desktop) / Below Logo (Mobile): Description */}
-          <div className="order-2 flex w-full flex-col items-center text-center md:order-2 md:w-7/12 lg:w-1/2 md:items-start md:text-start">
+          <ScrollReveal
+            immediate
+            variant="end"
+            delayMs={180}
+            className="order-2 flex w-full flex-col items-center text-center md:order-2 md:w-7/12 lg:w-1/2 md:items-start md:text-start"
+          >
             {/* Main Headline */}
             <h1 className="font-serif text-3xl font-bold tracking-tight text-black dark:text-white sm:text-4xl md:text-5xl lg:text-5xl">
               <span>{t.hero.title}</span>
@@ -191,67 +302,114 @@ export default function Home() {
             {/* Description Paragraph */}
             <p
               className={cn(
-                'mt-4 text-sm leading-relaxed text-black dark:text-white sm:text-base md:text-lg sm:leading-relaxed max-w-xl',
-                dir === 'rtl' && 'leading-loose',
+                "mt-4 text-sm leading-relaxed text-black dark:text-white sm:text-base md:text-lg sm:leading-relaxed max-w-xl",
+                dir === "rtl" && "leading-loose",
               )}
             >
               {t.hero.description}
             </p>
 
-            {/* Value Highlight Badges */}
+            {/* Value Highlight Badges (Staggered Entrance) */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2 md:justify-start sm:gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground dark:text-white backdrop-blur-sm sm:text-sm">
+              <span
+                style={{ "--fw-row-delay": "300ms" } as React.CSSProperties}
+                className="fw-stagger-row inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground dark:text-white backdrop-blur-sm sm:text-sm"
+              >
                 <Plane className="gi h-3.5 w-3.5" />
                 {t.hero.featureShipping}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground dark:text-white backdrop-blur-sm sm:text-sm">
+              <span
+                style={{ "--fw-row-delay": "440ms" } as React.CSSProperties}
+                className="fw-stagger-row inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground dark:text-white backdrop-blur-sm sm:text-sm"
+              >
                 <Package className="gi h-3.5 w-3.5" />
                 {t.hero.featureCustom}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground dark:text-white backdrop-blur-sm sm:text-sm">
+              <span
+                style={{ "--fw-row-delay": "580ms" } as React.CSSProperties}
+                className="fw-stagger-row inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground dark:text-white backdrop-blur-sm sm:text-sm"
+              >
                 <ShieldCheck className="gi h-3.5 w-3.5" />
                 {t.hero.featureReliability}
               </span>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* ===================================================================
-            SECTION 2: ABOUT US (Placed Second)
+            SECTION 2: ABOUT US (Split Half-Card Ship Background like Hero & Delta)
             =================================================================== */}
         <section
           id="about-section"
           aria-labelledby="about-us-heading"
           className="w-full max-w-5xl pt-4 sm:pt-6 md:pt-8"
         >
-          <div className="gf-card card-slide-in card-hover-lift relative overflow-hidden rounded-3xl p-6 sm:p-8 md:p-12">
-            {/* Ambient accent glow inside card */}
+          <ScrollReveal variant="scale">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-primary/10 blur-3xl rtl:-left-24 rtl:right-auto"
-            />
+              dir={dir}
+              className="gf-card about-ship-wrap group card-hover-lift overflow-hidden rounded-2xl sm:rounded-3xl bg-card shadow-sm flex flex-col justify-center"
+            >
+              {/* Full-Card Ship Background Image + Readability Overlay */}
+              <div aria-hidden="true" className="about-ship-full">
+                <div className="about-ship-bg fw-bg-zoom transition-transform duration-700 ease-out " />
+                <div className="about-ship-overlay" />
+              </div>
 
-            <div className="relative z-10 flex flex-col items-center text-center gap-4 sm:gap-6">
-              {/* Heading */}
-              <h2
-                id="about-us-heading"
-                className="font-serif text-2xl font-bold tracking-tight text-black dark:text-white sm:text-3xl md:text-4xl"
-              >
-                {t.about.heading}
-              </h2>
+              {/* Foreground Text (Left in LTR / Right in RTL) */}
+              <div className="about-ship-text-col px-6 pt-6 pb-3 sm:px-8 sm:pt-8 sm:pb-4 md:p-10 lg:p-12 flex flex-col justify-center items-start text-start">
+                {/* Eyebrow with leading horizontal gold rule */}
+                <div className="mb-3 inline-flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="h-[1.5px] w-6 sm:w-8 bg-primary"
+                  />
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                    {t.about.badge}
+                  </span>
+                </div>
 
-              {/* Main paragraph */}
-              <p
-                className={cn(
-                  'font-serif max-w-3xl text-sm leading-relaxed sm:text-base sm:leading-relaxed md:text-lg md:leading-[1.8] text-black dark:text-white',
-                  dir === 'rtl' && 'leading-loose',
-                )}
-                style={dir === 'rtl' ? { lineHeight: 2 } : undefined}
-              >
-                {t.about.paragraph}
-              </p>
+                {/* Editorial Two-Tone Heading */}
+                <h2
+                  id="about-us-heading"
+                  className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-black dark:text-white leading-tight"
+                >
+                  {(() => {
+                    const raw = t.about.heading.trim();
+                    const lastSpace = raw.lastIndexOf(" ");
+                    if (lastSpace > 0) {
+                      return (
+                        <>
+                          <span>{raw.slice(0, lastSpace + 1)}</span>
+                          <span className="text-gold-grad">
+                            {raw.slice(lastSpace + 1)}
+                          </span>
+                        </>
+                      );
+                    }
+                    const mid = Math.ceil(raw.length / 2);
+                    return (
+                      <>
+                        <span>{raw.slice(0, mid)}</span>
+                        <span className="text-gold-grad">{raw.slice(mid)}</span>
+                      </>
+                    );
+                  })()}
+                </h2>
+
+                {/* Main Paragraph */}
+                <p
+                  className={cn(
+                    "mt-3.5 font-serif max-w-lg text-sm leading-relaxed sm:text-base sm:leading-relaxed lg:text-[17px] lg:leading-[1.8] text-black dark:text-white",
+                    dir === "rtl" && "leading-loose",
+                  )}
+                  style={dir === "rtl" ? { lineHeight: 2 } : undefined}
+                >
+                  {t.about.paragraph}
+                </p>
+              </div>
+
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* ===================================================================
@@ -265,7 +423,7 @@ export default function Home() {
           className="mt-14 w-full max-w-5xl sm:mt-18 md:mt-24"
         >
           {/* Section Header: Matching About Us size and typography */}
-          <div className="mb-8 flex flex-col items-center text-center gap-3 sm:gap-4 sm:mb-10">
+          <ScrollReveal className="mb-8 flex flex-col items-center text-center gap-3 sm:gap-4 sm:mb-10">
             <h2
               id="services-heading"
               className="font-serif text-2xl font-bold tracking-tight text-black dark:text-white sm:text-3xl md:text-4xl"
@@ -274,45 +432,59 @@ export default function Home() {
             </h2>
             <p
               className={cn(
-                'font-serif max-w-3xl text-sm leading-relaxed sm:text-base sm:leading-relaxed md:text-lg md:leading-[1.8] text-black dark:text-white',
-                dir === 'rtl' && 'leading-loose',
+                "font-serif max-w-3xl text-sm leading-relaxed sm:text-base sm:leading-relaxed md:text-lg md:leading-[1.8] text-black dark:text-white",
+                dir === "rtl" && "leading-loose",
               )}
-              style={dir === 'rtl' ? { lineHeight: 2 } : undefined}
+              style={dir === "rtl" ? { lineHeight: 2 } : undefined}
             >
               {t.options.subheading}
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Cards Grid: 2 columns side by side, strictly equal size & height */}
           <div className="grid w-full grid-cols-2 items-stretch gap-3 sm:gap-5 md:gap-6">
             {/* Card 1: Ship For You (Opens interactive inquiry modal) */}
-            <OptionCard
-              onClick={() => setShipInquiryOpen(true)}
-              label={t.options.shipForYou}
-              description={t.options.shipForYouDesc}
-              ariaLabel={t.options.shipForYou}
-              icon={<Plane className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7" strokeWidth={1.5} />}
-            />
+            <ScrollReveal variant="scale" delayMs={120} className="h-full">
+              <OptionCard
+                onClick={() => setShipInquiryOpen(true)}
+                label={t.options.shipForYou}
+                description={t.options.shipForYouDesc}
+                ariaLabel={t.options.shipForYou}
+                icon={
+                  <Plane
+                    className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7"
+                    strokeWidth={1.5}
+                  />
+                }
+              />
+            </ScrollReveal>
 
             {/* Card 2: Our Products (Click shows FLAX & LINEN PRODUCTS card below both) */}
-            <OptionCard
-              onClick={() => setShowProductCard((prev) => !prev)}
-              label={t.options.customProduct}
-              description={t.options.customProductDesc}
-              ariaLabel={t.options.customProduct}
-              icon={<Package className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7" strokeWidth={1.5} />}
-              active={showProductCard}
-              arrowDirection={showProductCard ? 'down' : 'right'}
-            />
+            <ScrollReveal variant="scale" delayMs={280} className="h-full">
+              <OptionCard
+                onClick={() => setShowProductCard((prev) => !prev)}
+                label={t.options.customProduct}
+                description={t.options.customProductDesc}
+                ariaLabel={t.options.customProduct}
+                icon={
+                  <Package
+                    className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7"
+                    strokeWidth={1.5}
+                  />
+                }
+                active={showProductCard}
+                arrowDirection={showProductCard ? "down" : "right"}
+              />
+            </ScrollReveal>
           </div>
 
           {/* FLAX & LINEN PRODUCTS Card: Takes WHOLE WIDTH under both services */}
           {showProductCard && (
             <div
               className={cn(
-                'mt-4 sm:mt-6 w-full relative overflow-hidden rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8',
-                'gf-card bg-card/95 backdrop-blur-md shadow-xl border border-[var(--gold-border)]',
-                'animate-in fade-in-0 slide-in-from-top-3 duration-300',
+                "mt-4 sm:mt-6 w-full relative overflow-hidden rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8",
+                "gf-card bg-card/95 backdrop-blur-md shadow-xl border border-(--gold-border)",
+                "animate-in fade-in-0 slide-in-from-top-3 duration-300",
               )}
             >
               {/* Subtle ambient gold glow */}
@@ -325,7 +497,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setShowProductCard(false)}
-                className="absolute top-4 end-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg text-black hover:text-black dark:text-white dark:hover:text-white hover:bg-muted/60 transition-colors"
+                className="absolute top-4 inset-e-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg text-black hover:text-black dark:text-white dark:hover:text-white hover:bg-muted/60 transition-colors"
                 aria-label={t.productEgyFlax.close}
               >
                 <X className="h-4 w-4" />
@@ -333,18 +505,18 @@ export default function Home() {
 
               {/* Product Header & Content */}
               <div className="flex items-start gap-3.5 sm:gap-4 pe-8">
-                <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary border border-[var(--gold-arrow-border)] shadow-sm">
+                <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary border border-(--gold-arrow-border) shadow-sm">
                   <Feather className="gi h-6 w-6 sm:h-7 sm:w-7" />
                 </div>
                 <div className="flex flex-col text-start">
                   <h4
                     className="font-serif text-xl sm:text-2xl md:text-3xl font-black tracking-tight"
                     style={{
-                      background: 'var(--gold-grad-bright)',
-                      WebkitBackgroundClip: 'text',
-                      backgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      color: 'var(--gold-primary)',
+                      background: "var(--gold-grad-bright)",
+                      WebkitBackgroundClip: "text",
+                      backgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      color: "var(--gold-primary)",
                     }}
                   >
                     {t.productEgyFlax.name}
@@ -379,9 +551,11 @@ export default function Home() {
       {/* ===================================================================
           SECTION 4: MODERN FOOTER & DIRECT CONTACT
           =================================================================== */}
-      <footer id="contact-section" className="mt-auto w-full border-t border-border/40 bg-card/40 backdrop-blur-md">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-14">
-          
+      <footer
+        id="contact-section"
+        className="mt-auto w-full border-t border-border/40 bg-card/40 backdrop-blur-md"
+      >
+        <ScrollReveal className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-8 py-8 sm:py-12 md:py-14">
           {/* Top row: Brand & Quick Links & Modern Action Bar */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-border/50">
             {/* Brand column */}
@@ -392,33 +566,6 @@ export default function Home() {
               <p className="text-xs sm:text-sm text-black dark:text-white max-w-sm">
                 {t.footer.tagline}
               </p>
-            </div>
-
-            {/* Quick Navigation Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-black dark:text-white">
-              <button
-                type="button"
-                onClick={() => scrollToSection('hero-section')}
-                className="text-black hover:text-black dark:text-white dark:hover:text-white px-2.5 py-1 rounded-lg hover:bg-muted/50 transition-colors"
-              >
-                {t.hero.title}
-              </button>
-              <span>·</span>
-              <button
-                type="button"
-                onClick={() => scrollToSection('about-section')}
-                className="text-black hover:text-black dark:text-white dark:hover:text-white px-2.5 py-1 rounded-lg hover:bg-muted/50 transition-colors"
-              >
-                {t.footer.aboutNav}
-              </button>
-              <span>·</span>
-              <button
-                type="button"
-                onClick={() => scrollToSection('services-section')}
-                className="text-black hover:text-black dark:text-white dark:hover:text-white px-2.5 py-1 rounded-lg hover:bg-muted/50 transition-colors"
-              >
-                {t.footer.servicesNav}
-              </button>
             </div>
 
             {/* Modern Contact Buttons: Horizontal Icon Select Bar + Location */}
@@ -434,11 +581,11 @@ export default function Home() {
                 aria-label={t.contact.locationAria}
                 title={t.contact.locationLabel}
                 className={cn(
-                  'inline-flex h-11 items-center gap-2 rounded-full px-4 sm:px-5',
-                  'gf bg-card/90 text-black dark:text-white shadow-md',
-                  'transition-all duration-300 ease-out',
-                  'hover:-translate-y-0.5 hover:shadow-lg hover:text-primary',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                  "inline-flex h-11 items-center gap-2 rounded-full px-4 sm:px-5",
+                  "gf bg-card/90 text-black dark:text-white shadow-md",
+                  "transition-all duration-300 ease-out",
+                  "hover:-translate-y-0.5 hover:shadow-lg hover:text-primary",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 )}
               >
                 <MapPin className="gi h-4 w-4" aria-hidden="true" />
@@ -455,9 +602,9 @@ export default function Home() {
               <span className="font-semibold tracking-[0.15em] text-black dark:text-white">
                 {t.logo.wordmark}
               </span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true"></span>
               <span>{new Date().getFullYear()}</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true"></span>
               <span>{t.footer.rights}</span>
             </span>
 
@@ -465,7 +612,7 @@ export default function Home() {
               {t.footer.subFooterNotice}
             </span>
           </div>
-        </div>
+        </ScrollReveal>
       </footer>
 
       {/* Interactive Shipping Quote Modal */}
@@ -474,5 +621,5 @@ export default function Home() {
         onClose={() => setShipInquiryOpen(false)}
       />
     </div>
-  )
+  );
 }
