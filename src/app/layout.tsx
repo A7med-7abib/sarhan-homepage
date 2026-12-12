@@ -32,7 +32,7 @@ const geistMono = Geist_Mono({
 const BASE_URL = "https://www.sarhanco.com";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL("https://www.sarhanco.com/"),
   title: {
     default: "SARHAN Co. — Import & Export | International Trade & Logistics",
     template: "%s | SARHAN Co.",
