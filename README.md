@@ -1,4 +1,4 @@
-# SARHAN — Import & Export Solutions 
+# SARHAN — Import & Export Solutions production
 
 A modern, high-performance landing page for **SARHAN Import & Export**, built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **shadcn/ui**. Features a luxury metallic gold brand identity, dark/light theme switching, full trilingual internationalization (English, Arabic RTL, and Chinese), interactive quote forms, and direct WhatsApp/Email dispatch.
 
