@@ -563,7 +563,7 @@ export default function ProductFlaxAndLinenPage() {
     }
   };
 
-  // Keep active thumbnail centered horizontally inside the filmstrip
+  // Keep active thumbnail centered horizontally inside the filmstrip (LTR & RTL safe)
   React.useEffect(() => {
     const container = filmstripRef.current;
     if (!container) return;
@@ -571,12 +571,33 @@ export default function ProductFlaxAndLinenPage() {
       '[aria-selected="true"]',
     );
     if (!activeThumb) return;
-    const targetLeft =
-      activeThumb.offsetLeft -
-      container.clientWidth / 2 +
-      activeThumb.clientWidth / 2;
-    container.scrollTo({ left: targetLeft, behavior: "smooth" });
+    const containerRect = container.getBoundingClientRect();
+    const thumbRect = activeThumb.getBoundingClientRect();
+    const delta =
+      thumbRect.left +
+      thumbRect.width / 2 -
+      (containerRect.left + containerRect.width / 2);
+    if (Math.abs(delta) > 1) {
+      container.scrollBy({ left: delta, behavior: "smooth" });
+    }
   }, [safeSlideIndex, activeCategory]);
+
+  // Translate vertical mouse-wheel scrolling to horizontal scroll cleanly without passive warning
+  React.useEffect(() => {
+    const el = filmstripRef.current;
+    if (!el) return;
+    const handleWheel = (e: WheelEvent) => {
+      if (
+        Math.abs(e.deltaY) > Math.abs(e.deltaX) &&
+        el.scrollWidth > el.clientWidth
+      ) {
+        e.preventDefault();
+        el.scrollLeft += dir === "rtl" ? -e.deltaY : e.deltaY;
+      }
+    };
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => el.removeEventListener("wheel", handleWheel);
+  }, [dir, filteredProducts.length]);
 
   const handleSubmitShipQuote = (e: React.FormEvent) => {
     e.preventDefault();
@@ -964,7 +985,10 @@ export default function ProductFlaxAndLinenPage() {
         {/* ============================================================ */}
         {/* 4. EDITORIAL GALLERY SHOWCASE CAROUSEL + PHOTO FILMSTRIP     */}
         {/* ============================================================ */}
-        <main id="catalog-section" className="w-full pt-2 sm:pt-4 scroll-mt-20">
+        <main
+          id="catalog-section"
+          className="w-full min-w-0 max-w-full pt-2 sm:pt-4 scroll-mt-20"
+        >
           <SectionHeading
             badge={ui.atelierPill}
             title={ui.collectionTitle}
@@ -974,12 +998,12 @@ export default function ProductFlaxAndLinenPage() {
           {/* Centered Category Filter Pills */}
           <ScrollReveal
             delayMs={120}
-            className="flex flex-col items-center text-center pb-6 border-b border-[var(--fw-wood-border)]"
+            className="flex w-full min-w-0 flex-col items-center text-center pb-6 border-b border-[var(--fw-wood-border)]"
           >
             <div
               role="tablist"
               aria-label={ui.collectionTitle}
-              className="flex flex-wrap items-center justify-center gap-2"
+              className="fw-carousel-filters flex w-full flex-wrap items-center justify-center gap-2"
             >
               {categoryFilters.map((filter) => {
                 const isActive = activeCategory === filter.id;
@@ -1037,10 +1061,10 @@ export default function ProductFlaxAndLinenPage() {
               <ScrollReveal
                 scale
                 delayMs={180}
-                className="mt-6 sm:mt-8 outline-none"
+                className="mt-6 sm:mt-8 w-full min-w-0 max-w-full outline-none"
               >
                 <div
-                  className="outline-none"
+                  className="w-full min-w-0 max-w-full outline-none"
                   tabIndex={0}
                   onKeyDown={(e) => {
                   if (e.key === "ArrowLeft") {
@@ -1075,14 +1099,14 @@ export default function ProductFlaxAndLinenPage() {
               >
                 {/* Main Full-Width Split Showcase Card */}
                 <article
-                  key={activeProduct.id}
                   id={activeProduct.id}
-                  className="w-full fw-card rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--fw-wood-border)] shadow-xl scroll-mt-24 animate-in fade-in-0 duration-300"
+                  className="fw-carousel-card w-full min-w-0 max-w-full fw-card rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--fw-wood-border)] shadow-xl scroll-mt-24"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     {/* Left Column: Framed Product Photography & Gallery Controls */}
-                    <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[430px] overflow-hidden bg-[var(--fw-surface-subtle)] border-b lg:border-b-0 lg:border-e border-[var(--fw-wood-border)] group">
+                    <div className="fw-carousel-media lg:col-span-6 min-w-0 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[430px] overflow-hidden bg-[var(--fw-surface-subtle)] border-b lg:border-b-0 lg:border-e border-[var(--fw-wood-border)] group">
                       <Image
+                        key={activeProduct.photo}
                         src={activeProduct.photo}
                         alt={translatedTitle}
                         fill
@@ -1123,7 +1147,7 @@ export default function ProductFlaxAndLinenPage() {
 
                       {/* Bottom Bar over Photo: Origin Guarantee & Prev/Next Arrows */}
                       <div className="absolute bottom-3.5 inset-x-3.5 sm:bottom-4 sm:inset-x-4 z-10 flex items-center justify-between gap-2">
-                        <div className="inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 px-3 py-1.5 text-[11px] font-semibold text-[#FAF5EE] truncate">
+                        <div className="fw-carousel-origin inline-flex min-w-0 items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 px-3 py-1.5 text-[11px] font-semibold text-[#FAF5EE] truncate">
                           <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--fw-flax-bright)]" />
                           <span className="truncate text-[#FAF5EE]">
                             {ui.egyptOrigin}
@@ -1133,14 +1157,18 @@ export default function ProductFlaxAndLinenPage() {
                         {total > 1 && (
                           <div
                             dir="ltr"
-                            className="flex items-center gap-2 shrink-0"
+                            className="fw-carousel-arrows flex items-center gap-2 shrink-0"
                           >
                             <button
                               type="button"
                               onClick={
                                 dir === "rtl" ? goToNextSlide : goToPrevSlide
                               }
-                              aria-label="Previous product"
+                              aria-label={
+                                dir === "rtl"
+                                  ? "Next product"
+                                  : "Previous product"
+                              }
                               className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[var(--fw-wood-walnut)]/90 hover:bg-[var(--fw-flax-gold)] text-[#FAF5EE] hover:text-[#1a120c] border border-[var(--fw-flax-border)] transition-colors shadow-lg cursor-pointer"
                             >
                               <ChevronLeft className="h-4.5 w-4.5" />
@@ -1150,7 +1178,11 @@ export default function ProductFlaxAndLinenPage() {
                               onClick={
                                 dir === "rtl" ? goToPrevSlide : goToNextSlide
                               }
-                              aria-label="Next product"
+                              aria-label={
+                                dir === "rtl"
+                                  ? "Previous product"
+                                  : "Next product"
+                              }
                               className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[var(--fw-wood-walnut)]/90 hover:bg-[var(--fw-flax-gold)] text-[#FAF5EE] hover:text-[#1a120c] border border-[var(--fw-flax-border)] transition-colors shadow-lg cursor-pointer"
                             >
                               <ChevronRight className="h-4.5 w-4.5" />
@@ -1161,8 +1193,11 @@ export default function ProductFlaxAndLinenPage() {
                     </div>
 
                     {/* Right Column: Editorial Specification & Inquiry Sheet */}
-                    <div className="lg:col-span-6 p-5 sm:p-7 lg:p-9 flex flex-col justify-between text-start">
-                      <div>
+                    <div
+                      key={activeProduct.id}
+                      className="fw-carousel-body lg:col-span-6 min-w-0 p-5 sm:p-7 lg:p-9 flex flex-col justify-between text-start animate-in fade-in-0 duration-300"
+                    >
+                      <div className="min-w-0">
                         {/* Top Eyebrow & Decorative Index Number */}
                         <div className="flex items-start justify-between gap-3">
                           <span className="inline-flex items-center gap-1.5 rounded-full fw-linen-pill px-3 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest">
@@ -1185,20 +1220,20 @@ export default function ProductFlaxAndLinenPage() {
                           onClick={() =>
                             setSelectedProductForPreview(activeProduct)
                           }
-                          className="mt-3 font-serif text-2xl sm:text-3xl lg:text-[2.1rem] font-black tracking-tight text-[var(--fw-text-main)] leading-tight cursor-pointer hover:text-[var(--fw-flax-gold)] transition-colors"
+                          className="fw-carousel-title mt-3 font-serif text-2xl sm:text-3xl lg:text-[2.1rem] font-black tracking-tight text-[var(--fw-text-main)] leading-tight cursor-pointer hover:text-[var(--fw-flax-gold)] transition-colors break-words"
                         >
                           {translatedTitle}
                         </h3>
 
                         {/* Description */}
-                        <p className="mt-2.5 text-xs sm:text-sm lg:text-[15px] leading-relaxed text-[var(--fw-text-muted)] font-normal">
+                        <p className="mt-2.5 text-xs sm:text-sm lg:text-[15px] leading-relaxed text-[var(--fw-text-muted)] font-normal break-words">
                           {descriptionText}
                         </p>
 
                         {/* 2-Column Specifications & Applications Ledger */}
-                        <div className="mt-5 pt-4 border-t border-[var(--fw-wood-border)] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="fw-carousel-ledger mt-5 pt-4 border-t border-[var(--fw-wood-border)] grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {/* Specifications Box */}
-                          <div className="rounded-xl bg-[var(--fw-surface-subtle)]/75 border border-[var(--fw-wood-border)] p-3.5">
+                          <div className="min-w-0 rounded-xl bg-[var(--fw-surface-subtle)]/75 border border-[var(--fw-wood-border)] p-3.5">
                             <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--fw-flax-gold)] mb-2">
                               <Layers className="h-3.5 w-3.5 shrink-0" />
                               <span className="text-[var(--fw-flax-gold)]">
@@ -1219,7 +1254,7 @@ export default function ProductFlaxAndLinenPage() {
                           </div>
 
                           {/* Applications Box */}
-                          <div className="rounded-xl bg-[var(--fw-surface-subtle)]/75 border border-[var(--fw-wood-border)] p-3.5">
+                          <div className="min-w-0 rounded-xl bg-[var(--fw-surface-subtle)]/75 border border-[var(--fw-wood-border)] p-3.5">
                             <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--fw-flax-gold)] mb-2">
                               <Sparkles className="h-3.5 w-3.5 shrink-0" />
                               <span className="text-[var(--fw-flax-gold)]">
@@ -1252,7 +1287,7 @@ export default function ProductFlaxAndLinenPage() {
                           </div>
                         )}
 
-                        <div className="flex flex-wrap items-center gap-2.5">
+                        <div className="fw-carousel-actions flex flex-wrap items-center gap-2.5">
                           <button
                             type="button"
                             onClick={() => handleOpenShipModal(activeProduct)}
@@ -1292,17 +1327,7 @@ export default function ProductFlaxAndLinenPage() {
                     ref={filmstripRef}
                     role="tablist"
                     aria-label="Product slides"
-                    onWheel={(e) => {
-                      const el = e.currentTarget;
-                      if (
-                        Math.abs(e.deltaY) > Math.abs(e.deltaX) &&
-                        el.scrollWidth > el.clientWidth
-                      ) {
-                        e.preventDefault();
-                        el.scrollLeft += e.deltaY;
-                      }
-                    }}
-                    className="fw-filmstrip-scroll mt-4 flex flex-nowrap items-stretch gap-2.5 sm:gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 pb-2.5 pt-1"
+                    className="fw-filmstrip-scroll mt-4 flex w-full min-w-0 max-w-full flex-nowrap items-stretch gap-2.5 sm:gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory px-1 pb-2.5 pt-1"
                   >
                     {filteredProducts.map((prod, idx) => {
                       const isCurrent = idx === safeSlideIndex;
@@ -1316,7 +1341,7 @@ export default function ProductFlaxAndLinenPage() {
                           aria-selected={isCurrent}
                           onClick={() => setActiveSlideIndex(idx)}
                           className={cn(
-                            "group shrink-0 snap-start w-[124px] sm:w-[138px] lg:w-[144px] rounded-xl overflow-hidden border text-start transition-all duration-200 cursor-pointer flex flex-col",
+                            "fw-filmstrip-item group shrink-0 snap-start w-[124px] sm:w-[138px] lg:w-[144px] rounded-xl overflow-hidden border text-start transition-all duration-200 cursor-pointer flex flex-col",
                             isCurrent
                               ? "border-[var(--fw-flax-gold)] ring-2 ring-[var(--fw-flax-gold)]/50 bg-[var(--fw-card-glass)] shadow-md opacity-100 -translate-y-0.5"
                               : "border-[var(--fw-wood-border)] bg-[var(--fw-surface-subtle)]/70 opacity-65 hover:opacity-100 hover:border-[var(--fw-flax-gold)]/60",
