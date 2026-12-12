@@ -142,7 +142,6 @@ export default function ProductFlaxAndLinenPage() {
     React.useState<string>("");
   const [selectedProductForPreview, setSelectedProductForPreview] =
     React.useState<CatalogProduct | null>(null);
-  const touchStartXRef = React.useRef<number | null>(null);
   const filmstripRef = React.useRef<HTMLDivElement | null>(null);
   const scrollProgressRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -1082,25 +1081,6 @@ export default function ProductFlaxAndLinenPage() {
                 <article
                   id={activeProduct.id}
                   className="fw-carousel-card w-full min-w-0 max-w-full fw-card rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--fw-wood-border)] shadow-xl scroll-mt-24"
-                  onTouchStart={(e) => {
-                    touchStartXRef.current = e.touches[0]?.clientX ?? null;
-                  }}
-                  onTouchEnd={(e) => {
-                    if (touchStartXRef.current === null) return;
-                    const endX =
-                      e.changedTouches[0]?.clientX ?? touchStartXRef.current;
-                    const delta = endX - touchStartXRef.current;
-                    touchStartXRef.current = null;
-                    if (Math.abs(delta) > 45) {
-                      if (delta > 0) {
-                        if (dir === "rtl") goToNextSlide();
-                        else goToPrevSlide();
-                      } else {
-                        if (dir === "rtl") goToPrevSlide();
-                        else goToNextSlide();
-                      }
-                    }
-                  }}
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                     {/* Left Column: Framed Product Photography & Gallery Controls */}
